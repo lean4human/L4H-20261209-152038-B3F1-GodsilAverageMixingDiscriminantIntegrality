@@ -24,6 +24,30 @@
           "value": "该断言将平均混合矩阵所有元素的公共分母界由 $D^2$ 改进为最小多项式的判别式 $D$，也涵盖邻接矩阵存在重特征值的图。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph gives no entrywise obligations. The single-vertex and disconnected edgeless graphs are allowed. All eigenvectors for a repeated spectral value contribute to its projector before the Schur square.",
+        "correspondence": {
+          "conclusion": "For each graph and each ordered vertex pair, the discriminant times the real average mixing entry equals the real cast of some integer.",
+          "correspondence": "Fin n covers a finite vertex set after relabeling. The matrix-valued assertion is equivalent to the displayed integer witness per entry. Lemma 1.1 identifies the spectral sum with the continuous-time adjacency-walk average.",
+          "definitions": "Use the zero-one adjacency over the rationals for the monic minimal polynomial and over the reals for the spectral projectors. Godsil’s Lemma 1.1 computes the average by summing the entrywise squares of the projectors onto distinct adjacency eigenspaces.",
+          "hypotheses": "The graph is finite, undirected and simple. Graph size, connectivity, spectral multiplicities and the two vertex indices are unrestricted within that domain.",
+          "reviewer": "site-review-ZUMN9_2vrUMRFS2FMWg0B73sqhxx_XqXPJ0ZxkaUpkM",
+          "scope": "The target formalizes the affirmative assertion of Question 1 for all finite simple graphs. Questions 2 and 3 concern a rational algorithm and a graph classification respectively. The archived TrureTuring result addresses Question 1.",
+          "source_statement": "Chris Godsil, Average Mixing of Continuous Quantum Walks, arXiv:1103.2578v3, §11 Question 1 on page 20, asks if the minimal-polynomial discriminant times the average mixing matrix is an integer matrix. The same assertion appears at the end of §3 on page 7."
+        },
+        "dependencies": "The target uses Mathlib on graph adjacency, real Hermitian spectra, Hadamard products and polynomial discriminants. The mathematical identification with the time average uses Godsil’s Lemma 1.1.",
+        "domains": "Vertex labels are Fin n, matrix spectra and average entries are real, the polynomial coefficients lie in the rationals, and the witnesses are integers embedded in the reals.",
+        "evidence": {
+          "audit_sha256": "0304c665d5569500d76363ef84f07f3a8978fca3bdc32617442b057c3831c95e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71e6f0e7e66eb0843560aec2ba5420f0316b80e03a91caba6bad80f069fefe85"
+        },
+        "nonvacuity": "For the two-vertex edgeless graph, the sole distinct eigenvalue is zero, its projector is the identity, and the minimal polynomial t has discriminant 1. The conclusion applies to all four entries.",
+        "preparer": "site-publication-777643d6364dbb4d9ef5cd9d9d4e8ffe6cbde090",
+        "reviewer": "site-review-ZUMN9_2vrUMRFS2FMWg0B73sqhxx_XqXPJ0ZxkaUpkM",
+        "source_sha256": "63966dd48ed04b2beff6ab0a2bf8ba1e0944bb6fc5ca6329a95524cc7636b156",
+        "target_digest": "c23e3dffcc1d8c5c48a6dfe07f4fba47f139ec1ddb47bf6374b5a7f686d8a415"
+      },
       "source": {
         "authors": [
           "Chris Godsil"
@@ -34,7 +58,7 @@
         "revision": "777643d6364dbb4d9ef5cd9d9d4e8ffe6cbde090",
         "sha256": "63966dd48ed04b2beff6ab0a2bf8ba1e0944bb6fc5ca6329a95524cc7636b156"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c23e3dffcc1d8c5c48a6dfe07f4fba47f139ec1ddb47bf6374b5a7f686d8a415"
     }
   }

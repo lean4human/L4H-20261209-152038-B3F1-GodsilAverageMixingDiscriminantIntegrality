@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 has no vertex pairs and makes the entrywise assertion empty. For n = 1 the sole vertex gives a diagonal entry in the assertion.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The universal conclusion covers disconnected graphs and graphs whose adjacency eigenvalues have multiplicities greater than one, as Question 1 requires.",
+      "definitions": "Every finite vertex set can be relabeled by Fin n. SimpleGraph supplies symmetry and irreflexivity for the undirected loopless adjacency relation.",
+      "dependencies": "The graph scope uses Mathlib SimpleGraph and its adjacency matrix. Relabeling a graph simultaneously permutes adjacency rows and columns and transports mixing entries.",
+      "hypotheses": "A decidability instance exists for adjacency on a finite vertex set by classical logic. The instance computes adjacency entries and imposes no graph restriction.",
+      "nonvacuity": "The edgeless graph on two vertices has admissible adjacency, repeated eigenvalue zero, and both diagonal and off-diagonal pairs.",
+      "quantifiers": "The outer binders range over every natural vertex count, every simple graph on that vertex set and every ordered pair of its vertices.",
+      "scope_and_credit": "Godsil poses Question 1 for a graph X with its adjacency matrix. The frozen manuscript makes the finite simple undirected graph convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any nonempty edgeless graph the minimal polynomial is t and its discriminant is 1. For the empty graph there is no entry to scale.",
+      "clause": "minimal-polynomial-discriminant",
+      "conclusion": "The real cast of the rational discriminant supplies a single factor D in the product with a real matrix entry.",
+      "definitions": "minpoly ℚ of the rational adjacency matrix is the monic minimal polynomial of that matrix over the rationals. Polynomial.discr gives its discriminant.",
+      "dependencies": "Mathlib supplies matrix minimal polynomials, polynomial discriminants and the canonical rational-to-real coefficient map used on D.",
+      "hypotheses": "The rational matrix and the real matrix are the same zero-one adjacency entries over their respective fields. The graph data determine both matrices.",
+      "nonvacuity": "The monic real-root factorization uses the distinct adjacency eigenvalues because real symmetric adjacency is diagonalizable. Repeated eigenvalues of the characteristic polynomial therefore cause no artificial zero factor.",
+      "quantifiers": "Each graph G determines one rational minimal polynomial and one scalar D. That scalar is used for every ordered vertex pair of G.",
+      "scope_and_credit": "Godsil names the adjacency minimal polynomial in Lemma 3.1 and in Question 1. Theorem 3.2 uses the characteristic polynomial under its simple-spectrum hypothesis, where the two polynomials agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a simple eigenvalue the sum has one basis vector. For eigenvalue zero of a nonempty edgeless graph the sum covers the full orthonormal basis.",
+      "clause": "whole-eigenspace-projectors",
+      "conclusion": "Summing all matching basis indices recovers the basis-independent projection Eθ used by Godsil before the Schur square is taken.",
+      "definitions": "The selected orthonormal eigenvectors give rank-one outer products through vecMulVec. Their sum is the orthogonal projector onto the full eigenspace.",
+      "dependencies": "Mathlib IsHermitian.eigenvalues and eigenvectorBasis provide the spectral data. The archived TrureTuring theorem unfolds its corresponding idempotent as a filtered sum in its spectral-evaluation step.",
+      "hypotheses": "Symmetry of real graph adjacency supplies the IsHermitian witness hA and an orthonormal eigenbasis. These spectral data exist for disconnected graphs and for adjacency with repeated eigenvalues.",
+      "nonvacuity": "The orthonormal eigenbasis spans the entire real vertex space, so every spectral value present in the averaging sum has a corresponding nonzero eigenspace.",
+      "quantifiers": "For each real eigenvalue θ of the graph adjacency, the filter selects every basis index i carrying eigenvalue θ.",
+      "scope_and_credit": "Godsil describes these orthogonal projections in §1 on page 2. The Lean implementation records its adaptation from the TrureTuring AverageMixingTraceMaximum module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one spectral value for a nonempty edgeless graph the single projector is the identity. For an empty vertex set the spectral index set and the matrix entries are both empty.",
+      "clause": "average-mixing-formula",
+      "conclusion": "GodsilAverageMixing.averageMixing evaluates the real matrix given by Lemma 1.1, hence its entries are those of the paper’s time-averaged mixing matrix.",
+      "definitions": "Hadamard multiplication of each full projector with itself is the entrywise square Eθ ∘ Eθ. Summing those matrices is the formula in Lemma 1.1.",
+      "dependencies": "Finset.image removes repeated spectral values and Matrix.hadamard supplies the Schur product. The identification with the continuous-time average comes from Godsil’s Lemma 1.1.",
+      "hypotheses": "The eigenspace projections come from the real symmetric adjacency matrix of this graph. Lemma 1.1 applies to the adjacency-driven continuous-time walk.",
+      "nonvacuity": "For a graph with a repeated eigenvalue the image set includes that value once, and its full eigenspace still contributes a matrix to the sum.",
+      "quantifiers": "The outer finite sum ranges over the image of the complete eigenvalue list, which includes each distinct eigenvalue of the graph adjacency exactly once.",
+      "scope_and_credit": "Godsil provides the spectral average formula in Lemma 1.1 on page 3. The target adopts that formula directly. Question 2 concerns an independent rational algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 there is no witness to supply because there is no pair of vertices. For the one-vertex graph the discriminant and the unique mixing entry are both 1.",
+      "clause": "integer-entries-with-factor-D",
+      "conclusion": "The fixed proposition is the affirmative statement that D times each average mixing entry equals an integer. Both diagonal and off-diagonal entries are included.",
+      "definitions": "An integer entry in a real matrix means it equals an integer under the canonical integer-to-real embedding. Those witnesses give an integer matrix entrywise.",
+      "dependencies": "Mathlib provides the real algebra and integer cast. The archived TrureTuring result has the same graph and vertex quantifiers, scalar, and integer witness, with avgMixing for the spectral average.",
+      "hypotheses": "The assertion uses the minimal-polynomial discriminant and the adjacency spectral average defined above under the same finite simple graph hypotheses.",
+      "nonvacuity": "On nonempty edgeless graphs D = 1 and the mixing matrix is the identity, so the formula tests actual entries and the scaling factor is nonzero.",
+      "quantifiers": "For every graph and every i and j in its vertex set the existential integer z is allowed to depend on that graph and ordered pair.",
+      "scope_and_credit": "Godsil posed the full question in §11 after the same suggestion in §3. His general bound is D squared and his factor D theorem covers simple spectrum. TrureTuring supplies the affirmative answer to Question 1 at the cited revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71e6f0e7e66eb0843560aec2ba5420f0316b80e03a91caba6bad80f069fefe85",
+  "repository": "lean4human/L4H-20261209-152038-B3F1-GodsilAverageMixingDiscriminantIntegrality",
+  "reviewer_operation": "site-review-ZUMN9_2vrUMRFS2FMWg0B73sqhxx_XqXPJ0ZxkaUpkM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Godsil’s §1 fixes the adjacency-walk average and its distinct-eigenvalue projector formula. The end of §3 and Question 1 of §11 ask the same general integrality question. The frozen graph domain, the rational adjacency minimal polynomial, the full projectors, the distinct-value Schur sum and the entrywise witness account for the entire question. There is a single factor D and an unrestricted choice of both vertices. Lemma 3.1 and Theorem 3.2 establish the D-squared bound and the simple-spectrum case in the original paper. The general affirmative proof is attributed to the fixed TrureTuring declaration. The rational-algorithm and graph-classification questions are separate questions in §11.",
+  "source_digest": "63966dd48ed04b2beff6ab0a2bf8ba1e0944bb6fc5ca6329a95524cc7636b156",
+  "target_id": "proposition"
+}
